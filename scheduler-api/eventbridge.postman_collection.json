@@ -1,0 +1,57 @@
+{
+	"info": {
+		"_postman_id": "c9307205-3b0b-4b12-8f60-79829c8670c6",
+		"name": "eventbridge",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "cria scheduler",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"processar-relatorios-mensal\",\r\n  \"scheduleExpression\": \"cron(0/15 * 10 * ? *)\",\r\n  \"queueArn\": \"arn:aws:sqs:us-east-1:000000000000:send-message\",\r\n  \"roleArn\": \"arn:aws:iam::000000000000:role/EventBridgeInvokeSQSScheduleRole\",\r\n  \"inputJson\": {\r\n    \"acao\": \"PROCESSAR\",\r\n    \"usuarioId\": 123\r\n  }\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/schedules",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"schedules"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete scheduler",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/schedules/processar-relatorios-mensal-2",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"schedules",
+						"processar-relatorios-mensal-2"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
