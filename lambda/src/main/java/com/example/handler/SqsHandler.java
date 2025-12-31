@@ -6,6 +6,7 @@ import com.amazonaws.services.lambda.runtime.events.SQSEvent;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.inject.Inject;
+import org.eclipse.microprofile.rest.client.inject.RestClient;
 import org.jboss.logging.Logger;
 import org.jboss.logging.MDC;
 
@@ -20,14 +21,26 @@ public class SqsHandler implements RequestHandler<SQSEvent, Void> {
 
     @Inject
     ObjectMapper mapper;
+
+    @Inject
+    @RestClient
+    ViaCepClient viaCepClient;
     @Override
     public Void handleRequest(SQSEvent event, Context context) {
         LOG.infof("Mensagem SQS recebida: %s", "teste");
         MDC.put("requestId", context.getAwsRequestId());
         LOG.info(event.getRecords().get(0).getBody());
         try {
-            Usuario usuario = mapper.readValue(event.getRecords().get(0).getBody(), Usuario.class);
-            service.salvar(usuario);
+            UsuarioRequest usuario = mapper.readValue(event.getRecords().get(0).getBody(), UsuarioRequest.class);
+            LOG.infof("Buscando endereço do CEP %s", usuario.getCep());
+
+            Endereco endereco = viaCepClient.buscar(usuario.getCep());
+
+            LOG.infof("Endereço encontrado: %s - %s/%s",
+                    endereco.getLogradouro(),
+                    endereco.getLocalidade(),
+                    endereco.getUf());
+            service.salvar(usuario, endereco);
         } catch (JsonProcessingException e) {
             throw new RuntimeException(e);
         }

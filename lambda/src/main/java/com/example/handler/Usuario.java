@@ -9,5 +9,6 @@ import jakarta.persistence.Entity;
 public class Usuario extends PanacheEntity {
     public String nome;
     public String email;
+    public String logradouro;
 }
 

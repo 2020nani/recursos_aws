@@ -9,8 +9,9 @@ import java.util.List;
 public class UsuarioService {
 
     @Transactional
-    public void salvar(Usuario usuario) {
-        usuario.persist();
+    public void salvar(UsuarioRequest usuarioRequest, Endereco endereco) {
+
+        usuarioRequest.toEntity(endereco.getLogradouro()).persist();
     }
 
     public List<Usuario> listar() {
