@@ -43,6 +43,7 @@ testar envio lambda manual
 aws --endpoint-url=http://localhost:4566 sqs send-message   --queue-url http://localhost:4566/000000000000/send-message   --message-body '{"hello":"world"}'
 
 visualizar log
+docker logs localstack --tail 200
 
 aws --endpoint-url=http://localhost:4566 logs tail /aws/lambda/processador-sqs --follow
 
@@ -53,3 +54,14 @@ aws --endpoint-url=http://localhost:4566 sqs get-queue-attributes `
 --attribute-names ApproximateNumberOfMessages
 
 aws --endpoint-url=http://localhost:4566 sqs get-queue-attributes --queue-url http://localhost:4566/000000000000/send-message --attribute-names ApproximateNumberOfMessages
+
+Criando PostgreSQL no LocalStack (RDS)
+
+aws --endpoint-url=http://localhost:4566 rds create-db-instance \
+--db-instance-identifier quarkus-db \
+--engine postgres \
+--master-username admin \
+--master-user-password admin123 \
+--allocated-storage 20 \
+--db-instance-class db.t3.micro
+

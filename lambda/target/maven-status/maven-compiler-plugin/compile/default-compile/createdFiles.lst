@@ -1,1 +1,3 @@
 com\example\handler\SqsHandler.class
+com\example\handler\UsuarioService.class
+com\example\handler\Usuario.class

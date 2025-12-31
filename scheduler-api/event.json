@@ -1,0 +1,15 @@
+{
+  "Records": [
+    {
+      "messageId": "1",
+      "receiptHandle": "abc",
+      "body": "{\"nome\":\"Nani\",\"email\":\"nani@email.com\"}",
+      "attributes": {},
+      "messageAttributes": {},
+      "md5OfBody": "",
+      "eventSource": "aws:sqs",
+      "eventSourceARN": "arn:aws:sqs:us-east-1:000000000000:send-message",
+      "awsRegion": "us-east-1"
+    }
+  ]
+}

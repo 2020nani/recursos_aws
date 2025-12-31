@@ -1,16 +1,23 @@
 version: "3.8"
 
 services:
-  mongo:
-    image: mongo:6.0
-    container_name: lambda_mongo_mongo
+  postgres:
+    image: postgres:15
+    container_name: local_postgres
     ports:
-      - "27017:27017"
-    healthcheck:
-      test: ["CMD", "mongo", "--eval", "db.adminCommand('ping')"]
-      interval: 5s
-      timeout: 5s
-      retries: 5
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: appdb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  adminer:
+    image: adminer
+    container_name: adminer
+    ports:
+      - "8081:8080"
 
   localstack:
     image: localstack/localstack:latest
@@ -18,14 +25,15 @@ services:
     ports:
       - "4566:4566"
     environment:
-      - SERVICES=s3,sqs,sns,events, scheduler, lambda,iam,sts,ec2,cloudwatch,logs,dynamodb,kinesis,apigateway,events,route53,secretsmanager,ssm,cloudformation,rds
+      - SERVICES=lambda,sqs,sns,events,iam,sts,logs,cloudwatch
       - DEBUG=1
       - AWS_DEFAULT_REGION=us-east-1
       - LAMBDA_EXECUTOR=docker
       - DOCKER_HOST=unix:///var/run/docker.sock
     volumes:
-      - "/var/run/docker.sock:/var/run/docker.sock"
+      - /var/run/docker.sock:/var/run/docker.sock
       - localstack-data:/var/lib/localstack
 
 volumes:
+  pgdata:
   localstack-data:
