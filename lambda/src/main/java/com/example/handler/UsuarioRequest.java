@@ -5,11 +5,12 @@ public class UsuarioRequest {
     private String email;
     private String cep;
 
-    public Usuario toEntity(String logradouro) {
+    public Usuario toEntity(String logradouro, String s3Url) {
         Usuario u = new Usuario();
         u.nome = nome;
         u.email = email;
         u.logradouro = logradouro;
+        u.urlS3 = s3Url;
         return u;
     }
 

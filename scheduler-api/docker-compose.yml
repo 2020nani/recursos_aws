@@ -12,12 +12,16 @@ services:
       POSTGRES_DB: appdb
     volumes:
       - pgdata:/var/lib/postgresql/data
+    networks:
+      - aws-teste
 
   adminer:
     image: adminer
     container_name: adminer
     ports:
       - "8081:8080"
+    networks:
+      - aws-teste
 
   localstack:
     image: localstack/localstack:latest
@@ -25,15 +29,19 @@ services:
     ports:
       - "4566:4566"
     environment:
-      - SERVICES=lambda,sqs,sns,events,iam,sts,logs,cloudwatch
+      - SERVICES=lambda,sqs,sns,events,iam,sts,logs,cloudwatch,s3
       - DEBUG=1
       - AWS_DEFAULT_REGION=us-east-1
-      - LAMBDA_EXECUTOR=docker
-      - DOCKER_HOST=unix:///var/run/docker.sock
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - localstack-data:/var/lib/localstack
+    networks:
+      - aws-teste
 
 volumes:
   pgdata:
   localstack-data:
+
+networks:
+  aws-teste:
+    driver: bridge

@@ -3,4 +3,5 @@ com\example\handler\ViaCepClient.class
 com\example\handler\UsuarioService.class
 com\example\handler\Usuario.class
 com\example\handler\Endereco.class
+com\example\handler\S3StorageService.class
 com\example\handler\UsuarioRequest.class

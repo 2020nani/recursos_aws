@@ -9,8 +9,13 @@ import jakarta.inject.Inject;
 import org.eclipse.microprofile.rest.client.inject.RestClient;
 import org.jboss.logging.Logger;
 import org.jboss.logging.MDC;
+import software.amazon.awssdk.services.s3.presigner.S3Presigner;
+import software.amazon.awssdk.services.s3.presigner.model.GetObjectPresignRequest;
+import software.amazon.awssdk.services.s3.presigner.model.PresignedGetObjectRequest;
 
+import java.time.Duration;
 import java.util.Map;
+import java.util.UUID;
 
 public class SqsHandler implements RequestHandler<SQSEvent, Void> {
 
@@ -25,6 +30,9 @@ public class SqsHandler implements RequestHandler<SQSEvent, Void> {
     @Inject
     @RestClient
     ViaCepClient viaCepClient;
+
+    @Inject
+    S3StorageService s3StorageService;
     @Override
     public Void handleRequest(SQSEvent event, Context context) {
         LOG.infof("Mensagem SQS recebida: %s", "teste");
@@ -40,10 +48,30 @@ public class SqsHandler implements RequestHandler<SQSEvent, Void> {
                     endereco.getLogradouro(),
                     endereco.getLocalidade(),
                     endereco.getUf());
-            service.salvar(usuario, endereco);
+            String jsonResultado = mapper.writeValueAsString(endereco);
+
+// salva no S3
+            String s3Key = "processados/" + UUID.randomUUID() + ".json";
+            String s3Url = s3StorageService.salvarJson("meu-bucket", s3Key, jsonResultado);
+            service.salvar(usuario, endereco, s3Url);
         } catch (JsonProcessingException e) {
             throw new RuntimeException(e);
         }
         return null;
     }
+
+    public String gerarUrlPublica(String bucket, String key) {
+        S3Presigner presigner = S3Presigner.create();
+
+        GetObjectPresignRequest presignRequest =
+                GetObjectPresignRequest.builder()
+                        .signatureDuration(Duration.ofHours(1))
+                        .getObjectRequest(r -> r.bucket(bucket).key(key))
+                        .build();
+
+        PresignedGetObjectRequest presigned = presigner.presignGetObject(presignRequest);
+
+        return presigned.url().toString();
+    }
+
 }

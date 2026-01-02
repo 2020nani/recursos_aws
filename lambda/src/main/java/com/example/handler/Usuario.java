@@ -10,5 +10,6 @@ public class Usuario extends PanacheEntity {
     public String nome;
     public String email;
     public String logradouro;
+    public String urlS3;
 }
 

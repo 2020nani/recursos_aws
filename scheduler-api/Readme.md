@@ -1,6 +1,10 @@
-Criar a fila
+Criar fila dlq
+aws --endpoint-url=http://localhost:4566 sqs create-queue --queue-name send-message-dlq
+
+Criar a fila com dlq e retry 3 vezes
 aws --endpoint-url=http://localhost:4566 sqs create-queue \
---queue-name send-message
+--queue-name send-message \
+--attributes file://redrive.json
 
 pegar arn da fila
 aws --endpoint-url=http://localhost:4566 sqs get-queue-attributes \

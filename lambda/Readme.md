@@ -13,8 +13,8 @@ aws --endpoint-url=http://localhost:4566 lambda create-function \
 --runtime java17 \
 --handler io.quarkus.amazon.lambda.runtime.QuarkusStreamHandler::handleRequest \
 --role arn:aws:iam::000000000000:role/scheduler-role \
---code S3Bucket=lambda-artifacts,S3Key=function.zip
-
+--code S3Bucket=lambda-artifacts,S3Key=function.zip \
+--timeout 30
 
 Conectar SQS → Lambda (mágica acontece aqui)
 
@@ -64,4 +64,8 @@ aws --endpoint-url=http://localhost:4566 rds create-db-instance \
 --master-user-password admin123 \
 --allocated-storage 20 \
 --db-instance-class db.t3.micro
+
+criar bucket para adicionar json
+aws --endpoint-url=http://localhost:4566 s3 mb s3://endereco-bucket
+
 
